@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Planner</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- header -->
+  <div class="header-bar">
+    <h1 id="header">Travel Planner</h1>
+    <div>
+      <button id="topButtons" onclick="clearMap()">Clear Map</button>
+      <button id="topButtons" onclick="toggleStorage()">Saved Routes</button>
+    </div>
+  </div>
+
+  <div class="container">
+    
+    <!-- map -->
+    <div id="map-container">
+      <div id="map"></div>
+      <button id="route-btn" onclick="draw()">Route</button>
+    </div>
+
+    <!-- calender -->
+    <div class="calendar-section">
+      
+      <!-- add/delete day + start time -->
+      <div class="calendar-controls">
+        <div class="controls-group">
+            <h2>Itinerary</h2>
+            <button onclick="addDay()">+ Add Day</button>
+            <button onclick="removeDay()">- Delete Day</button>
+            
+            <span style="margin-left: 20px; font-weight: bold;">Start Time:</span>
+            <input type="number" id="start-time-input" value="8" min="0" max="23" onchange="updateTimeAxis()">
+
+            <span style="margin-left: 20px; font-weight: bold;">Enter Lat-Long</span>
+            <input type="number" id="lat">
+            <input type="number" id="long">
+            <button onclick="onClickAdd()">Add marker</button>
+        </div>
+      </div>
+
+      <!-- travel blocks -->
+      <div id="bank-container">
+        <h3>Block Bank (Drag items from here)</h3>
+        <div id="block-bank" ondrop="drop(event)" ondragover="allowDrop(event)">
+        </div>
+      </div>
+      
+      <div class="calendar-wrapper">
+        <div id="time-axis" class="time-column">
+        </div>
+
+        <div id="calendar-grid">
+          <div class="day-column" id="day-1" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <div class="day-header">Day 1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- stored routes sidebar -->
+  <div id="storage-sidebar" class="sidebar-hidden">
+    <h2>Saved Routes</h2>
+    <div class="storage-controls">
+      <input type="text" id="route-name" placeholder="Route Name...">
+      <button onclick="saveCurrentRoute()">Save</button>
+      <button onclick="toggleStorage()">Close</button>
+    </div>
+    <div id="saved-list">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
